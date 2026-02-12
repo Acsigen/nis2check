@@ -1,0 +1,371 @@
+[
+  {
+    "section_title": "Cerințe Organizaționale",
+    "subsections": [
+      {
+        "subsection_title": "Managementul Riscului",
+        "tasks": [
+          {
+            "title": "Documentație Organizațională",
+            "description": "Verificarea existenței documentației oficiale (organigrame, fișe de post) care definește rolurile de securitate, responsabilitățile specifice și mecanismele de raportare către management."
+          },
+          {
+            "title": "Implicarea Conducerii Executive",
+            "description": "Evaluarea dovezilor privind implicarea conducerii executive, prin analiza proceselor-verbale sau a rapoartelor de audit prezentate și aprobate la nivelul consiliului de administrație."
+          },
+          {
+            "title": "Algoritmi de Calcul al Riscului",
+            "description": "Examinarea documentului care descrie algoritmii și criteriile de calcul al riscului, verificând dacă acesta poartă semnătura de aprobare a managementului și este aliniat cu standardele recunoscute."
+          },
+          {
+            "title": "Registrul de Riscuri",
+            "description": "Inspectarea registrului de riscuri pentru a valida identificarea activelor critice și existența unor dovezi de revizuire periodică care să reflecte schimbările din infrastructură sau amenințări."
+          },
+          {
+            "title": "Planuri de Tratare a Riscului",
+            "description": "Analizarea planurilor de tratare pentru a confirma că fiecare risc rezidual are asociate măsuri de control, termene de execuție, resurse alocate și un responsabil desemnat."
+          },
+          {
+            "title": "Screening și Conformitate Furnizori",
+            "description": "Verificarea procedurilor de screening pentru furnizori, a clauzelor de securitate cibernetică incluse în contracte și a mecanismelor de auditare a conformității terților."
+          }
+        ]
+      },
+      {
+        "subsection_title": "Politici și Proceduri de Securitate",
+        "tasks": [
+          {
+            "title": "Politica de Securitate a Informației",
+            "description": "Verificarea existenței Politicii de Securitate a Informației (PSI) și confirmarea aprobării oficiale a acesteia de către conducerea de vârf prin semnătură sau decizie administrativă."
+          },
+          {
+            "title": "Proceduri de Răspuns la Incidente",
+            "description": "Evaluarea procedurilor operaționale de răspuns la incidente, verificând dacă acestea descriu clar etapele de identificare, raportare, escaladare și limitare a impactului."
+          },
+          {
+            "title": "Planul de Continuitate a Afacerii",
+            "description": "Examinarea Planului de Continuitate a Afacerii (BCP) și a dovezilor care atestă testarea periodică a acestuia (ex. rapoarte de exerciții, simulări) pentru a asigura reziliența operațională."
+          },
+          {
+            "title": "Planul de Recuperare în Dezastru",
+            "description": "Inspectarea Planului de Recuperare în caz de Dezastru (DRP) pentru a confirma existența unor valori documentate și realiste pentru RTO (Recovery Time Objective) și RPO (Recovery Point Objective)."
+          },
+          {
+            "title": "Implementarea Controlului Accesului",
+            "description": "Verificarea implementării tehnice a controlului accesului prin auditarea matricelor de drepturi și confirmarea aplicării principiului RBAC (Role-Based Access Control) în sistemele critice."
+          },
+          {
+            "title": "Conformitate GDPR și Protecție Date",
+            "description": "Analiza conformității politicilor de protecție a datelor cu regulamentul GDPR, verificând prezența inventarului de date cu caracter personal și a măsurilor de securitate aplicate acestora."
+          }
+        ]
+      },
+      {
+        "subsection_title": "Securitatea Resurselor Umane",
+        "tasks": [
+          {
+            "title": "Program Anual de Instruire",
+            "description": "Verificarea existenței unui calendar anual de instruire și a dovezilor de participare (liste de prezență, certificate) care să ateste instruirea tuturor angajaților în domeniul securității cibernetice."
+          },
+          {
+            "title": "Simulări de Phishing",
+            "description": "Analiza rapoartelor rezultate în urma simulărilor de phishing periodice și evaluarea măsurilor corective aplicate pentru utilizatorii care au interacționat cu conținutul malițios simulat."
+          },
+          {
+            "title": "Atribuții Specifice de Securitate",
+            "description": "Examinarea descrierilor de post și a procedurilor interne pentru a confirma că atribuțiile specifice securității sunt atribuite nominal și sunt înțelese de către deținătorii rolurilor."
+          },
+          {
+            "title": "Screening la Angajare",
+            "description": "Verificarea procesului de screening la angajare (background check) pentru personalul cu privilegii de administrare sau acces la date critice, conform legislației muncii în vigoare."
+          },
+          {
+            "title": "Canale de Raportare Incidente",
+            "description": "Evaluarea gradului de cunoaștere a canalelor de raportare a incidentelor în rândul angajaților și verificarea existenței ghidurilor de raportare afișate pe intranet sau în zonele comune."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section_title": "Măsuri Tehnice de Securitate",
+    "subsections": [
+      {
+        "subsection_title": "Controlul Accesului și Managementul Identității",
+        "tasks": [
+          {
+            "title": "Autentificare Multi-Factor pentru Administratori",
+            "description": "Verificarea configurațiilor tehnice pentru a confirma că autentificarea cu mai mulți factori (MFA) este activă și obligatorie pentru toate conturile cu drepturi de administrare sau acces privilegiat."
+          },
+          {
+            "title": "Gestionarea Accesului Privilegiat",
+            "description": "Evaluarea implementării soluției PAM prin verificarea centralizării credențialelor de administrator, a rotației automate a parolelor și a monitorizării sesiunilor privilegiate."
+          },
+          {
+            "title": "Revizuire Periodică Drepturi Acces",
+            "description": "Examinarea rapoartelor de audit care atestă revizuirea periodică a drepturilor de acces (minim trimestrial) și validarea eliminării conturilor sau permisiunilor care nu mai sunt necesare."
+          },
+          {
+            "title": "Complexitate și Istoricul Parolelor",
+            "description": "Verificarea prin sondaj a setărilor de domeniu (GPO) sau de sistem pentru a asigura respectarea complexității, lungimii minime și a istoricului parolelor conform politicii aprobate."
+          },
+          {
+            "title": "Integrare în Single Sign-On",
+            "description": "Analiza arhitecturii de acces pentru a confirma integrarea aplicațiilor critice în sistemul de Single Sign-On (SSO) în scopul centralizării autentificării și reducerii suprafeței de atac."
+          },
+          {
+            "title": "Onboarding și Offboarding Conturi",
+            "description": "Inspectarea procedurilor de Onboarding și Offboarding pentru a valida crearea, modificarea și dezactivarea imediată a conturilor de utilizator în concordanță cu statutul contractual al angajaților."
+          }
+        ]
+      },
+      {
+        "subsection_title": "Securitatea Rețelei",
+        "tasks": [
+          {
+            "title": "Izolarea Sistemelor Critice",
+            "description": "Verificarea arhitecturii de rețea pentru a valida izolarea logică sau fizică (VLAN, micro-segmentare) a sistemelor critice și a mediilor de producție față de restul infrastructurii."
+          },
+          {
+            "title": "Configurare Firewall și Reguli",
+            "description": "Inspectarea configurațiilor firewall și a matricelor de acces (ACL) pentru a confirma existența unei documentații justificative pentru fiecare regulă și aplicarea principiului 'deny-all' implicit."
+          },
+          {
+            "title": "Sisteme de Detecție și Prevenire",
+            "description": "Evaluarea implementării soluțiilor IDS/IPS, verificând dacă semnăturile sunt actualizate la zi și dacă alertele sunt corelate cu un sistem de monitorizare centralizat."
+          },
+          {
+            "title": "Monitorizare Trafic de Rețea",
+            "description": "Analiza capacității operaționale a instrumentelor de monitorizare pentru a confirma vizibilitatea totală asupra traficului de rețea și asigurarea supravegherii continue (24/7) prin alerte în timp real."
+          },
+          {
+            "title": "Securitate Tuneluri VPN",
+            "description": "Verificarea securității accesului la distanță prin auditarea tunelurilor VPN, confirmând utilizarea protocoalelor de criptare moderne și obligativitatea autentificării cu mai mulți factori (MFA)."
+          },
+          {
+            "title": "Securitate Wi-Fi și Criptare",
+            "description": "Examinarea setărilor infrastructurii Wi-Fi pentru a asigura utilizarea standardelor de criptare sigure (ex. WPA3), segmentarea rețelelor pentru vizitatori și dezactivarea protocoalelor nesecurizate."
+          }
+        ]
+      },
+      {
+        "subsection_title": "Securitatea Punctelor Finale",
+        "tasks": [
+          {
+            "title": "Soluție EDR pe Puncte Finale",
+            "description": "Verificarea instalării și funcționării soluției EDR pe toate stațiile de lucru și serverele, confirmând capacitatea de colectare a telemetriei și de răspuns automat la amenințări avansate."
+          },
+          {
+            "title": "Management Anti-Malware Centralizat",
+            "description": "Inspectarea consolei centrale de management anti-malware pentru a valida acoperirea completă a punctelor finale și faptul că semnăturile/motorul de scanare sunt actualizate la zi."
+          },
+          {
+            "title": "Criptare Integrală a Discurilor",
+            "description": "Validarea activării criptării integrale a discurilor (Full Disk Encryption) pe toate echipamentele portabile și verificarea existenței unui sistem de gestionare securizată a cheilor de recuperare."
+          },
+          {
+            "title": "Proceduri Patch Management",
+            "description": "Evaluarea procedurilor de Patch Management prin verificarea rapoartelor de conformitate, asigurându-se că actualizările de securitate critice sunt aplicate în intervalele de timp stabilite prin politică."
+          },
+          {
+            "title": "Managementul Dispozitivelor Mobile",
+            "description": "Verificarea înrolării dispozitivelor mobile în soluția MDM și confirmarea aplicării politicilor de securitate obligatorii (cod de acces, ștergere de la distanță, separarea datelor personale de cele de business)."
+          },
+          {
+            "title": "Controlul Dispozitivelor Amovibile",
+            "description": "Analizarea politicilor de grup (GPO) sau a setărilor de securitate pentru a confirma blocarea tehnică a mediilor de stocare USB neautorizate și controlul utilizării dispozitivelor amovibile."
+          }
+        ]
+      },
+      {
+        "subsection_title": "Protecția Datelor și Criptarea",
+        "tasks": [
+          {
+            "title": "Clasificare și Etichetare Date",
+            "description": "Verificarea implementării practice a etichetelor de clasificare (Public, Intern, Confidențial etc.) și a regulilor de manipulare asociate fiecărui nivel de sensibilitate a informațiilor."
+          },
+          {
+            "title": "Criptare Baze de Date și Stocare",
+            "description": "Evaluarea mecanismelor tehnice de criptare (ex. AES-256) aplicate bazelor de date, fișierelor și mediilor de stocare unde sunt păstrate datele identificate ca fiind sensibile."
+          },
+          {
+            "title": "Criptare Date în Tranzit",
+            "description": "Inspectarea protocoalelor de comunicație (ex. TLS 1.3, IPsec) pentru a confirma că toate datele transmise prin rețele publice sau interne sunt protejate împotriva interceptării."
+          },
+          {
+            "title": "Backup și Restaurare Date",
+            "description": "Analizarea programului de backup și a rapoartelor de restaurare pentru a valida integritatea copiilor de siguranță și respectarea ferestrelor de timp stabilite pentru recuperare."
+          },
+          {
+            "title": "Termene Păstrare și Arhivare",
+            "description": "Verificarea conformității cu termenele de păstrare a datelor și a proceselor automate sau manuale de arhivare/ștergere după expirarea perioadei legale sau operaționale."
+          },
+          {
+            "title": "Distrugere Ireversibilă Date",
+            "description": "Evaluarea metodelor de distrugere ireversibilă a datelor (ștergere logică securizată sau distrugere fizică a suporturilor) pentru a preveni recuperarea neautorizată a informațiilor eliminate."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section_title": "Monitorizare și Detectare",
+    "subsections": [
+      {
+        "subsection_title": "Monitorizarea Securității",
+        "tasks": [
+          {
+            "title": "Capacitate Operațională SOC",
+            "description": "Verificarea capacității operaționale a echipei SOC (interne sau externe) de a monitoriza alertele în timp real și de a interveni conform procedurilor de escaladare stabilite."
+          },
+          {
+            "title": "Implementare Soluție SIEM",
+            "description": "Evaluarea implementării soluției SIEM prin verificarea integrării tuturor surselor de loguri critice (firewall, servere, aplicații) și a existenței regulilor de corelare pentru detectarea anomaliilor."
+          },
+          {
+            "title": "Stocarea Centralizată Jurnale",
+            "description": "Inspectarea infrastructurii de logging pentru a confirma stocarea centralizată și protejarea integrității jurnalelor, verificând totodată dacă perioadele de retenție respectă cerințele legale și de audit."
+          },
+          {
+            "title": "Utilizare Threat Intelligence",
+            "description": "Analiza modului în care datele din surse de Threat Intelligence sunt utilizate pentru a actualiza automat listele de blocare și pentru a prioritiza alertele în funcție de noile amenințări identificate."
+          },
+          {
+            "title": "Scanare Vulnerabilități",
+            "description": "Evaluarea procesului de scanare a vulnerabilităților prin examinarea rapoartelor tehnice periodice și a dovezilor privind remedierea sau acceptarea formală a riscurilor identificate."
+          },
+          {
+            "title": "Monitorizare Indicatori KPI",
+            "description": "Analizarea tablourilor de bord (dashboards) și a rapoartelor de performanță pentru a valida monitorizarea constantă a indicatorilor cheie (KPI) și a eficacității controalelor de securitate."
+          }
+        ]
+      },
+      {
+        "subsection_title": "Detectarea și Răspunsul la Incidente",
+        "tasks": [
+          {
+            "title": "Disponibilitate Resurse 24/7",
+            "description": "Verificarea disponibilității resurselor umane și tehnice necesare pentru asigurarea unei supravegheri continue (24/7) și a capacității de reacție imediată în cazul detectării unei anomalii."
+          },
+          {
+            "title": "Constituire Echipă CSIRT",
+            "description": "Examinarea deciziei de constituire a echipei de răspuns la incidente (CSIRT/IRT) și a documentației care atestă rolurile specifice, responsabilitățile de luare a deciziilor și datele de contact ale membrilor."
+          },
+          {
+            "title": "Triaj și Clasificare Incidente",
+            "description": "Evaluarea metodologiei de triaj și clasificare a incidentelor în funcție de severitate, impact și urgență, pentru a asigura prioritizarea corectă a resurselor de intervenție."
+          },
+          {
+            "title": "Fluxuri Comunicare Incidente",
+            "description": "Inspectarea canalelor și a fluxurilor de comunicare stabilite pentru notificarea părților interesate interne și a autorităților competente, conform termenelor legale impuse de NIS2."
+          },
+          {
+            "title": "Investigație Digitală",
+            "description": "Confirmarea accesului la expertiză și instrumente de investigație digitală (Digital Forensics) pentru colectarea și conservarea probelor în cazul unor incidente de securitate complexe."
+          },
+          {
+            "title": "Analiză Post-Incident",
+            "description": "Verificarea existenței procedurii de analiză post-incident (Lessons Learned) și a dovezilor că recomandările rezultate au fost implementate pentru a preveni reapariția evenimentelor similare."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section_title": "Securitatea Lanțului de Aprovizionare",
+    "subsections": [
+      {
+        "subsection_title": "Managementul Furnizorilor",
+        "tasks": [
+          {
+            "title": "Evaluare Due Diligence Furnizori",
+            "description": "Verificarea rapoartelor de evaluare (due diligence) pentru furnizorii de servicii esențiale, confirmând că aceștia îndeplinesc standardele minime de securitate înainte de semnarea contractului."
+          },
+          {
+            "title": "Clauze Securitate în Contracte",
+            "description": "Inspectarea contractelor cu terții pentru a valida prezența clauzelor specifice privind conformitatea cu NIS2, dreptul de audit și cerințele tehnice de securitate a informațiilor."
+          },
+          {
+            "title": "Monitorizare Riscuri Furnizori",
+            "description": "Evaluarea metodologiei de monitorizare continuă a riscurilor asociate partenerilor externi, inclusiv utilizarea scorurilor de risc sau a platformelor de supraveghere a expunerii furnizorilor."
+          },
+          {
+            "title": "Inventar Lanț Aprovizionare",
+            "description": "Examinarea inventarului detaliat al lanțului de aprovizionare pentru a confirma identificarea tuturor interdependențelor și a punctelor unice de eșec în livrarea serviciilor critice."
+          },
+          {
+            "title": "Raportare Incidente Furnizori",
+            "description": "Verificarea existenței unor protocoale clare care obligă furnizorii să raporteze incidentele de securitate proprii într-un interval de timp definit, dacă acestea pot afecta organizația."
+          },
+          {
+            "title": "Revizuiri Periodice Furnizori",
+            "description": "Analiza dovezilor (rapoarte de audit, certificate SOC2/ISO, chestionare actualizate) care atestă desfășurarea revizuirilor periodice de securitate la sediul sau asupra infrastructurii furnizorilor critici."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section_title": "Raportare și Conformitate",
+    "subsections": [
+      {
+        "subsection_title": "Raportarea Regulamentară",
+        "tasks": [
+          {
+            "title": "Notificare Autorități Competente",
+            "description": "Verificarea existenței fluxurilor operaționale care să garanteze transmiterea notificării timpurii către autoritățile competente (ANCOM/DNSC) în maximum 24 de ore de la detectarea unui incident semnificativ."
+          },
+          {
+            "title": "Rapoarte Anuale Conformitate",
+            "description": "Evaluarea metodologiei de colectare a datelor și de generare a rapoartelor anuale, asigurându-se că formatul și conținutul acestora respectă cerințele și indicatorii solicitați de reglementator."
+          },
+          {
+            "title": "Registru Contacte Autorități",
+            "description": "Inspectarea registrului de contacte oficiale pentru a confirma identificarea corectă a punctelor de legătură cu autoritățile naționale și existența procedurilor de comunicare în caz de urgență."
+          },
+          {
+            "title": "Monitorizare Conformitate NIS2",
+            "description": "Analiza mecanismelor interne de autocontrol și monitorizare continuă pentru a asigura respectarea cerințelor legale NIS2 și a standardelor de securitate adoptate la nivel de organizație."
+          },
+          {
+            "title": "Audit Trail și Trasabilitate",
+            "description": "Verificarea implementării sistemelor de Audit Trail (piste de audit) care să permită trasabilitatea acțiunilor utilizatorilor și a modificărilor de sistem, facilitând investigațiile ulterioare."
+          },
+          {
+            "title": "Gestionare Documente și Dovezi",
+            "description": "Evaluarea soluției de gestionare a documentelor (DMS) utilizată pentru stocarea organizată și protejarea integrității dovezilor de conformitate, politicilor și rapoartelor de audit."
+          }
+        ]
+      },
+      {
+        "subsection_title": "Continuitatea Afacerii",
+        "tasks": [
+          {
+            "title": "Analiză Impact Afacerii",
+            "description": "Verificarea documentației BIA (Business Impact Analysis) pentru a confirma identificarea proceselor critice, a interdependențelor și a pragurilor de toleranță la întreruperi."
+          },
+          {
+            "title": "Strategii Continuitate Afacerii",
+            "description": "Evaluarea strategiilor de continuitate pentru a valida faptul că soluțiile de recuperare alese sunt fezabile și aliniate cu cerințele operaționale ale proceselor critice."
+          },
+          {
+            "title": "Testare Restaurare Backup",
+            "description": "Inspectarea rapoartelor tehnice de testare a restaurării datelor pentru a confirma integritatea backup-urilor și respectarea timpilor de recuperare asumați."
+          },
+          {
+            "title": "Infrastructură de Rezervă",
+            "description": "Verificarea existenței și disponibilității infrastructurii de rezervă (cloud sau locație fizică secundară) capabilă să preia operațiunile în cazul indisponibilității site-ului principal."
+          },
+          {
+            "title": "Plan Comunicare Criză",
+            "description": "Analiza planului de comunicare în caz de criză, verificând existența listelor de contacte actualizate și a fluxurilor de informare pentru angajați, clienți și autorități."
+          },
+          {
+            "title": "Simulări de Dezastru",
+            "description": "Examinarea rapoartelor de tip 'After Action' rezultate în urma simulărilor de dezastru pentru a valida instruirea personalului și îmbunătățirea planurilor de recuperare."
+          }
+        ]
+      }
+    ]
+  }
+]
