@@ -43,7 +43,16 @@ export const LABELS = {
 
 export const MESSAGES = {
   welcomeTitle: 'NIS2CHECK',
-  welcomeDescription: 'NIS2CHECK este o platformă de audit concepută pentru a ajuta organizațiile din România să gestioneze și să monitorizeze conformitatea cu Directiva NIS2 (Directiva privind securitatea rețelelor și a sistemelor informatice). Aplicația oferă o abordare structurată pentru gestionarea sarcinilor de audit, vizualizarea progresului și menținerea documentației de conformitate. Începeți prin a inițializa auditul pentru a obține o vedere de ansamblu asupra cerințelor NIS2 aplicabile organizației dumneavoastră.',
+  welcomeDescription: 'NIS2CHECK este o platformă de audit concepută pentru a ajuta organizațiile din România să gestioneze și să monitorizeze conformitatea cu Directiva NIS2 (Directiva privind securitatea rețelelor și a sistemelor informatice). Aplicația oferă o abordare structurată pentru gestionarea sarcinilor de audit, vizualizarea progresului și menținerea documentației de conformitate. Începeți prin a inițializa auditul pentru a obține o vedere de ansamblu asupra cerințelor NIS2.',
+  privacyTitle: 'Confidențialitate Totală',
+  privacyDescription: 'Toate datele sunt stocate exclusiv în browser-ul dumneavoastră. Aplicația nu colectează și nu transmite informații pe servere externe.',
+  privacyPoint1: 'Fără colectare de date',
+  privacyPoint2: 'Stocare 100% locală',
+  privacyPoint3: 'Zero transmisii externe',
+  disclaimerTitle: 'Asumarea responsabilității',
+  disclaimerText: 'Acest instrument este furnizat ca atare, fără garanții de niciun fel. Proprietarul aplicației nu își asumă responsabilitatea pentru acuratețea, integritatea sau pierderea datelor utilizatorului. Utilizarea aplicației se face pe propriul risc. Este responsabilitatea utilizatorului să realizeze backup-uri regulate și să verifice conformitatea cu cerințele legale aplicabile.',
+  builtBy: 'Dezvoltat de',
+  contactForIssues: 'Pentru probleme sau sugestii, vă rog să mă contactați',
   importConfirmTitle: 'Importare Date',
   importConfirmMessage: 'Această acțiune va suprascrie toate datele existente. Doriți să continuați?',
   resetConfirmTitle: 'Resetare Aplicație',
