@@ -1,0 +1,9 @@
+node_modules/
+frontend/dist/
+backend/dist/
+backend/data/audit.json
+backend/server
+backend/nis2check
+*.md
+.git
+.claude

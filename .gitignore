@@ -36,3 +36,11 @@ go.work.sum
 
 testdata/*
 !testdata/audit-friendly-form.json
+
+# Backend build artifacts (copied during build pipeline)
+backend/dist/
+backend/data/audit.json
+
+# Frontend build output
+frontend/dist/
+frontend/node_modules/
