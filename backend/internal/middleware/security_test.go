@@ -10,8 +10,8 @@ import (
 func TestSecurity(t *testing.T) {
 	wantHeaders := map[string]string{
 		"X-Content-Type-Options": "nosniff",
-		"X-Frame-Options":       "DENY",
-		"X-XSS-Protection":      "0",
+		"X-Frame-Options":        "DENY",
+		"X-XSS-Protection":       "0",
 		"Referrer-Policy":        "strict-origin-when-cross-origin",
 		"Permissions-Policy":     "camera=(), microphone=(), geolocation=()",
 	}
@@ -20,7 +20,7 @@ func TestSecurity(t *testing.T) {
 		w.WriteHeader(http.StatusOK)
 	})
 
-	handler := Security(inner)
+	handler := Security(false)(inner)
 	req := httptest.NewRequest(http.MethodGet, "/", nil)
 	rec := httptest.NewRecorder()
 
@@ -39,7 +39,7 @@ func TestSecurity_CSPContainsRequiredDirectives(t *testing.T) {
 		w.WriteHeader(http.StatusOK)
 	})
 
-	handler := Security(inner)
+	handler := Security(false)(inner)
 	req := httptest.NewRequest(http.MethodGet, "/", nil)
 	rec := httptest.NewRecorder()
 
@@ -72,7 +72,7 @@ func TestSecurity_CallsNextHandler(t *testing.T) {
 		w.WriteHeader(http.StatusTeapot)
 	})
 
-	handler := Security(inner)
+	handler := Security(false)(inner)
 	req := httptest.NewRequest(http.MethodGet, "/", nil)
 	rec := httptest.NewRecorder()
 

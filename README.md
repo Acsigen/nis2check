@@ -63,6 +63,13 @@ Open http://localhost:5173 (Vite proxies `/api` to the Go backend on :8080).
 |----------|---------|-------------|
 | `PORT` | `8080` | Server listen port |
 | `ENV` | `production` | Set to `development` for CORS support |
+| `ALLOWED_HOST` | _(required in production)_ | Canonical host used for HTTPS redirect validation |
+| `SONARQUBE_TOKEN` | _(none)_ | Token used by `./mcp.sh` for SonarQube scans (must come from env/secret manager) |
+
+## Security Tooling
+
+- Pre-commit secret scan config is provided in `.pre-commit-config.yaml` (gitleaks hook).
+- CI secret scan workflow is provided in `.github/workflows/secret-scan.yml`.
 
 ## API Endpoints
 

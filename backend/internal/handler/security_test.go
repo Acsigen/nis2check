@@ -36,6 +36,10 @@ func TestSPAHandler_PathTraversal(t *testing.T) {
 
 			h(rec, req)
 
+			if rec.Code != http.StatusBadRequest {
+				t.Errorf("status = %d, want %d for path %s", rec.Code, http.StatusBadRequest, path)
+			}
+
 			body := rec.Body.String()
 			if strings.Contains(body, secretContent) {
 				t.Errorf("path traversal succeeded for %s: response contains secret data", path)

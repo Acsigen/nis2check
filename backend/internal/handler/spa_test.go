@@ -102,3 +102,32 @@ func TestNewSPAHandler(t *testing.T) {
 		})
 	}
 }
+
+func TestNewSPAHandler_RejectsInvalidPaths(t *testing.T) {
+	testFS := fstest.MapFS{
+		"dist/index.html":  &fstest.MapFile{Data: []byte("<html></html>")},
+		"dist/favicon.svg": &fstest.MapFile{Data: []byte("<svg/>")},
+	}
+	h := NewSPAHandler(testFS)
+
+	invalidPaths := []string{
+		"/../secret.txt",
+		"/%2e%2e/secret.txt",
+		"/%252e%252e%252fsecret.txt",
+		"/\\windows\\path",
+		"/C:/Windows/system.ini",
+	}
+
+	for _, p := range invalidPaths {
+		t.Run(p, func(t *testing.T) {
+			req := httptest.NewRequest(http.MethodGet, p, nil)
+			rec := httptest.NewRecorder()
+
+			h(rec, req)
+
+			if rec.Code != http.StatusBadRequest {
+				t.Fatalf("status = %d, want %d", rec.Code, http.StatusBadRequest)
+			}
+		})
+	}
+}

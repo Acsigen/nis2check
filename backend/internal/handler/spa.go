@@ -4,7 +4,9 @@ import (
 	"io/fs"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"path"
+	"regexp"
 	"strings"
 )
 
@@ -19,21 +21,16 @@ func NewSPAHandler(staticFiles fs.FS) http.HandlerFunc {
 	}
 
 	return func(w http.ResponseWriter, r *http.Request) {
-		// Clean the path and strip leading slash
-		reqPath := path.Clean(r.URL.Path)
-		filePath := strings.TrimPrefix(reqPath, "/")
-
-		// Reject path traversal attempts
-		if strings.Contains(filePath, "..") {
+		filePath, err := sanitizeAssetPath(r)
+		if err != nil {
 			http.Error(w, "Bad Request", http.StatusBadRequest)
 			return
 		}
 
-		// Try to serve the actual file if it exists (favicon.svg, fonts, etc.)
+		// Serve static files only when the sanitized path exists in dist/.
 		if filePath != "" && distFS != nil {
-			if f, err := distFS.Open(filePath); err == nil {
-				f.Close()
-				http.FileServerFS(distFS).ServeHTTP(w, r)
+			if stat, err := fs.Stat(distFS, filePath); err == nil && !stat.IsDir() {
+				http.ServeFileFS(w, r, distFS, filePath)
 				return
 			}
 		}
@@ -53,4 +50,63 @@ func NewSPAHandler(staticFiles fs.FS) http.HandlerFunc {
 			slog.Error("failed to write index.html response", "error", err)
 		}
 	}
+}
+
+var windowsDrivePath = regexp.MustCompile(`^[A-Za-z]:`)
+
+func sanitizeAssetPath(r *http.Request) (string, error) {
+	escapedPath := r.URL.EscapedPath()
+	decodedPath := r.URL.Path
+
+	if strings.ContainsRune(decodedPath, '\x00') || strings.ContainsRune(decodedPath, '\\') {
+		return "", fs.ErrInvalid
+	}
+
+	toCheck := []string{escapedPath}
+	for i := 0; i < 2; i++ {
+		unescaped, err := url.PathUnescape(toCheck[len(toCheck)-1])
+		if err != nil {
+			return "", fs.ErrInvalid
+		}
+		toCheck = append(toCheck, unescaped)
+		if unescaped == toCheck[len(toCheck)-2] {
+			break
+		}
+	}
+
+	for _, candidate := range toCheck {
+		if strings.ContainsRune(candidate, '\x00') || hasTraversalSegment(candidate) {
+			return "", fs.ErrInvalid
+		}
+	}
+
+	cleanPath := path.Clean("/" + decodedPath)
+	relPath := strings.TrimPrefix(cleanPath, "/")
+	if relPath == "." {
+		relPath = ""
+	}
+
+	if relPath == "" {
+		return "", nil
+	}
+	if strings.ContainsRune(relPath, '\\') || strings.ContainsRune(relPath, '\x00') {
+		return "", fs.ErrInvalid
+	}
+	if windowsDrivePath.MatchString(relPath) || strings.HasPrefix(relPath, "/") {
+		return "", fs.ErrInvalid
+	}
+	if hasTraversalSegment(relPath) {
+		return "", fs.ErrInvalid
+	}
+
+	return relPath, nil
+}
+
+func hasTraversalSegment(p string) bool {
+	for _, segment := range strings.Split(strings.ReplaceAll(p, "\\", "/"), "/") {
+		if segment == ".." {
+			return true
+		}
+	}
+	return false
 }

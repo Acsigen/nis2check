@@ -12,7 +12,7 @@ func BenchmarkSecurity(b *testing.B) {
 	inner := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	})
-	h := Security(inner)
+	h := Security(false)(inner)
 	req := httptest.NewRequest(http.MethodGet, "/", nil)
 
 	b.ReportAllocs()
@@ -54,7 +54,7 @@ func BenchmarkFullMiddlewareStack(b *testing.B) {
 	inner := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	})
-	h := Logging(Security(inner))
+	h := Logging(Security(false)(inner))
 	req := httptest.NewRequest(http.MethodGet, "/api/health", nil)
 
 	b.ReportAllocs()

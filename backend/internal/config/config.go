@@ -1,6 +1,7 @@
 package config
 
 import (
+	"errors"
 	"log/slog"
 	"os"
 	"strconv"
@@ -41,4 +42,11 @@ func (c Config) IsDev() bool {
 
 func (c Config) IsProd() bool {
 	return c.Environment == "production"
+}
+
+func (c Config) Validate() error {
+	if c.IsProd() && c.AllowedHost == "" {
+		return errors.New("ALLOWED_HOST must be set in production")
+	}
+	return nil
 }
