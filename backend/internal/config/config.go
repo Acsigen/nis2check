@@ -9,6 +9,7 @@ import (
 type Config struct {
 	Port        string
 	Environment string
+	AllowedHost string
 }
 
 func Load() Config {
@@ -28,6 +29,8 @@ func Load() Config {
 	if e := os.Getenv("ENV"); e != "" {
 		cfg.Environment = e
 	}
+
+	cfg.AllowedHost = os.Getenv("ALLOWED_HOST")
 
 	return cfg
 }

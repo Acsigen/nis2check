@@ -23,6 +23,12 @@ func NewSPAHandler(staticFiles fs.FS) http.HandlerFunc {
 		reqPath := path.Clean(r.URL.Path)
 		filePath := strings.TrimPrefix(reqPath, "/")
 
+		// Reject path traversal attempts
+		if strings.Contains(filePath, "..") {
+			http.Error(w, "Bad Request", http.StatusBadRequest)
+			return
+		}
+
 		// Try to serve the actual file if it exists (favicon.svg, fonts, etc.)
 		if filePath != "" && distFS != nil {
 			if f, err := distFS.Open(filePath); err == nil {

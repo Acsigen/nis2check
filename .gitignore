@@ -44,3 +44,8 @@ backend/data/audit.json
 # Frontend build output
 frontend/dist/
 frontend/node_modules/
+
+# Frontend generated test artifacts
+frontend/playwright-report/
+frontend/test-results/
+frontend/blob-report/

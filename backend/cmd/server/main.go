@@ -45,7 +45,7 @@ func main() {
 	}
 	// Add HTTPS enforcement in production (Finding #3)
 	if cfg.IsProd() {
-		h = middleware.EnforceHTTPS(h)
+		h = middleware.EnforceHTTPS(cfg.AllowedHost)(h)
 	}
 	h = middleware.Security(cfg.IsProd())(h)
 	h = rateLimiter.Middleware(h)

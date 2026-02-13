@@ -1,5 +1,6 @@
 services:
   nis2check:
+    image: acsigen/nis2check:latest
     build: .
     ports:
       - "8080:8080"
