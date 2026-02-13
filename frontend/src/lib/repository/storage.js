@@ -1,4 +1,5 @@
 import { STORAGE_KEYS, APP_VERSION } from './keys.js';
+import { secureGetItem, secureSetItem, getStorageUsage } from '../utils/crypto.js';
 
 // --- Read Operations ---
 
@@ -6,44 +7,35 @@ export function isInitialized() {
   return localStorage.getItem(STORAGE_KEYS.INITIALIZED) === 'true';
 }
 
-export function loadSections() {
+// Generic secure load function (Finding #2: integrity validation)
+async function secureLoad(key, defaultValue = []) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.SECTIONS);
-    return raw ? JSON.parse(raw) : [];
+    const data = await secureGetItem(key);
+    return data !== null ? data : defaultValue;
   } catch (e) {
-    console.error('Failed to load sections from localStorage:', e);
-    return [];
+    if (e.message === 'DATA_INTEGRITY_VIOLATION') {
+      console.error(`Data integrity violation detected for ${key}`);
+      throw e; // Propagate to caller for user notification
+    }
+    console.error(`Failed to load ${key} from localStorage:`, e);
+    return defaultValue;
   }
 }
 
-export function loadSubsections() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.SUBSECTIONS);
-    return raw ? JSON.parse(raw) : [];
-  } catch (e) {
-    console.error('Failed to load subsections from localStorage:', e);
-    return [];
-  }
+export async function loadSections() {
+  return secureLoad(STORAGE_KEYS.SECTIONS, []);
 }
 
-export function loadTasks() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.TASKS);
-    return raw ? JSON.parse(raw) : [];
-  } catch (e) {
-    console.error('Failed to load tasks from localStorage:', e);
-    return [];
-  }
+export async function loadSubsections() {
+  return secureLoad(STORAGE_KEYS.SUBSECTIONS, []);
 }
 
-export function loadMetadata() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.METADATA);
-    return raw ? JSON.parse(raw) : null;
-  } catch (e) {
-    console.error('Failed to load metadata from localStorage:', e);
-    return null;
-  }
+export async function loadTasks() {
+  return secureLoad(STORAGE_KEYS.TASKS, []);
+}
+
+export async function loadMetadata() {
+  return secureLoad(STORAGE_KEYS.METADATA, null);
 }
 
 // --- Write Operations ---
@@ -53,48 +45,42 @@ export function setInitialized() {
   localStorage.setItem(STORAGE_KEYS.VERSION, APP_VERSION);
 }
 
-export function saveSections(sections) {
+// Generic secure save with quota check (Finding #2)
+async function secureSave(key, data) {
+  // Check quota before save (Finding #2)
+  const usage = getStorageUsage();
+  if (usage.usagePercent > 80) {
+    console.warn('localStorage usage above 80%:', usage);
+  }
+  if (usage.remainingBytes < 100000) { // Less than 100KB remaining
+    throw new Error('STORAGE_QUOTA_WARNING');
+  }
+
   try {
-    localStorage.setItem(STORAGE_KEYS.SECTIONS, JSON.stringify(sections));
+    await secureSetItem(key, data);
   } catch (e) {
     if (e.name === 'QuotaExceededError') {
       throw new Error('STORAGE_FULL');
     }
-    console.error('Failed to save sections:', e);
+    console.error(`Failed to save ${key}:`, e);
+    throw e;
   }
 }
 
-export function saveSubsections(subsections) {
-  try {
-    localStorage.setItem(STORAGE_KEYS.SUBSECTIONS, JSON.stringify(subsections));
-  } catch (e) {
-    if (e.name === 'QuotaExceededError') {
-      throw new Error('STORAGE_FULL');
-    }
-    console.error('Failed to save subsections:', e);
-  }
+export async function saveSections(sections) {
+  return secureSave(STORAGE_KEYS.SECTIONS, sections);
 }
 
-export function saveTasks(tasks) {
-  try {
-    localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(tasks));
-  } catch (e) {
-    if (e.name === 'QuotaExceededError') {
-      throw new Error('STORAGE_FULL');
-    }
-    console.error('Failed to save tasks:', e);
-  }
+export async function saveSubsections(subsections) {
+  return secureSave(STORAGE_KEYS.SUBSECTIONS, subsections);
 }
 
-export function saveMetadata(metadata) {
-  try {
-    localStorage.setItem(STORAGE_KEYS.METADATA, JSON.stringify(metadata));
-  } catch (e) {
-    if (e.name === 'QuotaExceededError') {
-      throw new Error('STORAGE_FULL');
-    }
-    console.error('Failed to save metadata:', e);
-  }
+export async function saveTasks(tasks) {
+  return secureSave(STORAGE_KEYS.TASKS, tasks);
+}
+
+export async function saveMetadata(metadata) {
+  return secureSave(STORAGE_KEYS.METADATA, metadata);
 }
 
 export function saveTemplateVersion(version) {

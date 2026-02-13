@@ -14,6 +14,7 @@ import (
 	"nis2check/internal/config"
 	"nis2check/internal/handler"
 	"nis2check/internal/middleware"
+	"nis2check/internal/validation"
 )
 
 func main() {
@@ -24,14 +25,30 @@ func main() {
 		"environment", cfg.Environment,
 	)
 
+	// Validate template data at startup (Finding #4)
+	if err := validation.ValidateTemplate(nis2check.TemplateData); err != nil {
+		slog.Error("template validation failed", "error", err)
+		os.Exit(1)
+	}
+	slog.Info("template validation passed")
+
 	mux := buildRouter(cfg)
 
-	// Apply middleware stack: Logging -> Security -> CORS -> Router
+	// Finding #10: Rate limiter - 20 requests/sec burst, refill 1 token per 50ms (20 req/sec sustained)
+	rateLimiter := middleware.NewRateLimiter(20, 50*time.Millisecond)
+	defer rateLimiter.Stop()
+
+	// Apply middleware stack: Logging -> RateLimit -> Security -> HTTPS -> CORS -> Router
 	var h http.Handler = mux
 	if cfg.IsDev() {
 		h = middleware.CORS("http://localhost:5173")(h)
 	}
-	h = middleware.Security(h)
+	// Add HTTPS enforcement in production (Finding #3)
+	if cfg.IsProd() {
+		h = middleware.EnforceHTTPS(h)
+	}
+	h = middleware.Security(cfg.IsProd())(h)
+	h = rateLimiter.Middleware(h)
 	h = middleware.Logging(h)
 
 	srv := &http.Server{

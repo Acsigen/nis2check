@@ -2,8 +2,13 @@ import * as repository from '../repository/storage.js';
 import { TASK_STATUS } from '../constants/statuses.js';
 import { nowISO } from '../utils/date.js';
 
-// Core state - source of truth
-let tasks = $state(repository.loadTasks());
+// Core state - source of truth, initialized with empty array
+let tasks = $state([]);
+
+// Initialize data on module load
+(async () => {
+  tasks = await repository.loadTasks();
+})();
 
 // Derived computations
 let tasksByStatus = $derived({
@@ -28,28 +33,61 @@ let recentlyCompleted = $derived(
     .slice(0, 5)
 );
 
-function persistTasks() {
-  repository.saveTasks(tasks);
+async function persistTasks() {
+  await repository.saveTasks(tasks);
 }
 
-// Actions
-function updateTaskStatus(taskId, newStatus) {
+// Finding #7: Optimistic locking with version counter
+async function updateTaskStatus(taskId, newStatus) {
   const task = tasks.find(t => t.id === taskId);
-  if (task) {
-    const oldStatus = task.status;
-    task.status = newStatus;
-    task.updated_at = nowISO();
-    persistTasks();
-    console.log(`Task ${taskId}: ${oldStatus} -> ${newStatus}`);
+  if (!task) {
+    throw new Error('TASK_NOT_FOUND');
+  }
+
+  const oldStatus = task.status;
+  const oldVersion = task.version || 0;
+  const oldUpdatedAt = task.updated_at;
+
+  task.status = newStatus;
+  task.updated_at = nowISO();
+  task.version = oldVersion + 1;
+
+  try {
+    await persistTasks();
+    console.log(`Task ${taskId}: ${oldStatus} -> ${newStatus} (v${task.version})`);
+  } catch (e) {
+    // Rollback on failure
+    task.status = oldStatus;
+    task.version = oldVersion;
+    task.updated_at = oldUpdatedAt;
+    console.error('Failed to update task status, rolling back:', e);
+    throw e;
   }
 }
 
-function updateTaskNotes(taskId, notes) {
+async function updateTaskNotes(taskId, notes) {
   const task = tasks.find(t => t.id === taskId);
-  if (task) {
-    task.notes = notes;
-    task.updated_at = nowISO();
-    persistTasks();
+  if (!task) {
+    throw new Error('TASK_NOT_FOUND');
+  }
+
+  const oldNotes = task.notes;
+  const oldVersion = task.version || 0;
+  const oldUpdatedAt = task.updated_at;
+
+  task.notes = notes;
+  task.updated_at = nowISO();
+  task.version = oldVersion + 1;
+
+  try {
+    await persistTasks();
+  } catch (e) {
+    // Rollback on failure
+    task.notes = oldNotes;
+    task.version = oldVersion;
+    task.updated_at = oldUpdatedAt;
+    console.error('Failed to update task notes, rolling back:', e);
+    throw e;
   }
 }
 
@@ -57,10 +95,10 @@ function getTask(taskId) {
   return tasks.find(t => t.id === taskId) || null;
 }
 
-function setTasks(newTasks) {
+async function setTasks(newTasks) {
   tasks.length = 0;
   tasks.push(...newTasks);
-  persistTasks();
+  await persistTasks();
 }
 
 export function getTaskStore() {

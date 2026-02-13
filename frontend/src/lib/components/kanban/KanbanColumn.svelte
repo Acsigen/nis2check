@@ -18,12 +18,26 @@
     dragOver = false;
   }
 
-  function handleDrop(e) {
+  async function handleDrop(e) {
     e.preventDefault();
     dragOver = false;
     const taskId = e.dataTransfer.getData('text/plain');
     if (taskId) {
-      taskStore.updateTaskStatus(taskId, status);
+      try {
+        await taskStore.updateTaskStatus(taskId, status);
+      } catch (error) {
+        console.error('Failed to update task status:', error);
+        // Show user-friendly error message
+        let message = 'Nu s-a putut actualiza statusul sarcinii.';
+        if (error.message === 'STORAGE_FULL') {
+          message = 'Spațiul de stocare este plin. Vă rugăm să ștergeți unele date.';
+        } else if (error.message === 'DATA_INTEGRITY_VIOLATION') {
+          message = 'Datele au fost compromise. Vă rugăm să reîncărcați aplicația.';
+        } else if (error.message === 'TASK_NOT_FOUND') {
+          message = 'Sarcina nu a fost găsită.';
+        }
+        alert(message); // Simple alert for now - could be replaced with toast notification
+      }
     }
   }
 </script>

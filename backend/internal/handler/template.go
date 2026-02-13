@@ -7,6 +7,7 @@ import (
 
 // NewTemplateHandler returns a handler that serves the embedded audit template JSON.
 // The templateData is the raw bytes from the embedded audit.json file.
+// NOTE: Template data is validated at startup in main.go (Finding #4).
 func NewTemplateHandler(templateData []byte) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if len(templateData) == 0 {

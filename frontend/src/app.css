@@ -236,6 +236,27 @@ a:hover {
   border-width: 0;
 }
 
+/* Error Toast - Finding #8: Global error handler */
+.error-toast {
+  position: fixed;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  background: #D32F2F;
+  color: var(--color-white);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  box-shadow: var(--shadow-lg);
+  z-index: 1001;
+  max-width: 400px;
+  animation: error-toast-in 250ms ease;
+}
+
+@keyframes error-toast-in {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
 /* Mobile Typography Override */
 @media (max-width: 767px) {
   html {

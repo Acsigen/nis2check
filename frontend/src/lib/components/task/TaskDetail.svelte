@@ -52,16 +52,30 @@
     isDirty = true;
   }
 
-  function handleSave() {
+  async function handleSave() {
     if (!task) return;
-    if (editStatus !== task.status) {
-      taskStore.updateTaskStatus(task.id, editStatus);
+
+    try {
+      if (editStatus !== task.status) {
+        await taskStore.updateTaskStatus(task.id, editStatus);
+      }
+      if (editNotes !== (task.notes || '')) {
+        await taskStore.updateTaskNotes(task.id, editNotes);
+      }
+      isDirty = false;
+      ui.closeTaskDetail();
+    } catch (error) {
+      console.error('Failed to save task:', error);
+      let message = 'Nu s-a putut salva sarcina.';
+      if (error.message === 'STORAGE_FULL') {
+        message = 'Spațiul de stocare este plin. Vă rugăm să ștergeți unele date.';
+      } else if (error.message === 'DATA_INTEGRITY_VIOLATION') {
+        message = 'Datele au fost compromise. Vă rugăm să reîncărcați aplicația.';
+      } else if (error.message === 'STORAGE_QUOTA_WARNING') {
+        message = 'Spațiul de stocare este aproape plin. Vă rugăm să exportați și ștergeți unele date.';
+      }
+      alert(message);
     }
-    if (editNotes !== (task.notes || '')) {
-      taskStore.updateTaskNotes(task.id, editNotes);
-    }
-    isDirty = false;
-    ui.closeTaskDetail();
   }
 
   function handleCancel() {

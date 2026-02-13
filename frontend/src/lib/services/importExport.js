@@ -28,8 +28,17 @@ export function exportData(sections, subsections, tasks, metadata) {
   console.log('Export completed:', a.download);
 }
 
+// Maximum file size for JSON imports: 5MB (Finding #6)
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
 export function readJsonFile(file) {
   return new Promise((resolve, reject) => {
+    // Validate file size before reading (Finding #6)
+    if (file.size > MAX_FILE_SIZE) {
+      reject(new Error('FILE_TOO_LARGE'));
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = (e) => {
       try {

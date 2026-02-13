@@ -4,6 +4,7 @@ let mobileMenuOpen = $state(false);
 let searchQuery = $state('');
 let confirmDialog = $state(null);
 let toastMessage = $state(null);
+let isLoading = $state(false); // Finding #19: Loading state for imports
 
 // Actions
 function openTaskDetail(taskId) {
@@ -41,6 +42,10 @@ function showToast(message, duration = 3000) {
   }, duration);
 }
 
+function setLoading(loading) {
+  isLoading = loading;
+}
+
 export function getUIStore() {
   return {
     get activeTaskId() { return activeTaskId; },
@@ -48,6 +53,7 @@ export function getUIStore() {
     get searchQuery() { return searchQuery; },
     get confirmDialog() { return confirmDialog; },
     get toastMessage() { return toastMessage; },
+    get isLoading() { return isLoading; },
     openTaskDetail,
     closeTaskDetail,
     toggleMobileMenu,
@@ -55,6 +61,7 @@ export function getUIStore() {
     setSearchQuery,
     showConfirmDialog,
     closeConfirmDialog,
-    showToast
+    showToast,
+    setLoading
   };
 }

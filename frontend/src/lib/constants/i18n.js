@@ -68,3 +68,10 @@ export const ROUTES = {
   list: '/list',
   kanban: '/kanban'
 };
+
+export const STATUS_LABELS = {
+  to_do: 'De făcut',
+  in_progress: 'În lucru',
+  to_be_reviewed: 'De revizuit',
+  done: 'Finalizat'
+};

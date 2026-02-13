@@ -1,8 +1,14 @@
 import * as repository from '../repository/storage.js';
 
-// Core state
-let sections = $state(repository.loadSections());
-let subsections = $state(repository.loadSubsections());
+// Core state - initialized with empty arrays, loaded async
+let sections = $state([]);
+let subsections = $state([]);
+
+// Initialize data on module load
+(async () => {
+  sections = await repository.loadSections();
+  subsections = await repository.loadSubsections();
+})();
 
 // Derived: subsections grouped by section
 let subsectionsBySection = $derived(() => {
@@ -16,25 +22,25 @@ let subsectionsBySection = $derived(() => {
   return map;
 });
 
-function persistSections() {
-  repository.saveSections(sections);
+async function persistSections() {
+  await repository.saveSections(sections);
 }
 
-function persistSubsections() {
-  repository.saveSubsections(subsections);
+async function persistSubsections() {
+  await repository.saveSubsections(subsections);
 }
 
 // Actions
-function setSections(newSections) {
+async function setSections(newSections) {
   sections.length = 0;
   sections.push(...newSections);
-  persistSections();
+  await persistSections();
 }
 
-function setSubsections(newSubsections) {
+async function setSubsections(newSubsections) {
   subsections.length = 0;
   subsections.push(...newSubsections);
-  persistSubsections();
+  await persistSubsections();
 }
 
 function getSection(sectionId) {

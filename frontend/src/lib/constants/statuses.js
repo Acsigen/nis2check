@@ -1,3 +1,5 @@
+import { STATUS_LABELS } from './i18n.js';
+
 export const TASK_STATUS = {
   TO_DO: 'to_do',
   IN_PROGRESS: 'in_progress',
@@ -5,12 +7,8 @@ export const TASK_STATUS = {
   DONE: 'done'
 };
 
-export const STATUS_LABELS = {
-  [TASK_STATUS.TO_DO]: 'To do',
-  [TASK_STATUS.IN_PROGRESS]: 'In progress',
-  [TASK_STATUS.TO_BE_REVIEWED]: 'To be reviewed',
-  [TASK_STATUS.DONE]: 'Done'
-};
+// Re-export STATUS_LABELS from i18n.js
+export { STATUS_LABELS };
 
 export const STATUS_ORDER = [
   TASK_STATUS.TO_DO,

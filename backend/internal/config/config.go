@@ -1,6 +1,10 @@
 package config
 
-import "os"
+import (
+	"log/slog"
+	"os"
+	"strconv"
+)
 
 type Config struct {
 	Port        string
@@ -14,7 +18,12 @@ func Load() Config {
 	}
 
 	if p := os.Getenv("PORT"); p != "" {
-		cfg.Port = p
+		// Validate PORT is numeric and within valid range (1024-65535) - Finding #12
+		if port, err := strconv.Atoi(p); err == nil && port >= 1024 && port <= 65535 {
+			cfg.Port = p
+		} else {
+			slog.Warn("invalid PORT environment variable, using default 8080", "port", p)
+		}
 	}
 	if e := os.Getenv("ENV"); e != "" {
 		cfg.Environment = e
@@ -25,4 +34,8 @@ func Load() Config {
 
 func (c Config) IsDev() bool {
 	return c.Environment == "development"
+}
+
+func (c Config) IsProd() bool {
+	return c.Environment == "production"
 }
