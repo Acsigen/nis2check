@@ -10,7 +10,7 @@
 
 ## CI/CD
 
-The application will be deployed on a single node running docker and docker compose. I must not use GitHub Actions but local CI/CD pipelines that involve SSH to the remote node (A raspberry pi 4b).
+The application will be deployed on a single node running docker and docker compose, with local CI/CD pipelines that involve SSH to the remote node (a Raspberry Pi 4B).
 
 The application will sit behind a reverse proxy (Traefik) so no TLS is required since it will be handled by traefik entirely.
 
@@ -22,4 +22,3 @@ The application will sit behind a reverse proxy (Traefik) so no TLS is required 
 - The color scheme must be monochrome based on the White and Black mentioned before
 - The only exception from the monochrome rule is when coloring charts, you can use other color schemes in that case
 - The UX/UI style must resemble Google Cloud Platform
-

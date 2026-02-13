@@ -149,10 +149,10 @@ Components use `data-testid` attributes for E2E test selectors:
 - `export-button`, `import-button`, `reset-button` - Settings actions
 - `metric-completed` - Completed tasks metric
 
-## CI/CD Integration
+## Test Automation Integration
 
-Tests can be run in CI environments. The Playwright configuration automatically:
-- Uses headless mode in CI
+Tests can run in automated environments (local or remote). The Playwright configuration automatically:
+- Uses headless mode in automation
 - Retries failed tests
 - Captures traces and screenshots on failure
 - Runs tests sequentially to avoid conflicts

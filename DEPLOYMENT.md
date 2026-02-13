@@ -1,6 +1,6 @@
 # Deployment Guide
 
-NIS2CHECK deploys as a single Docker container on a Raspberry Pi 4B behind a Traefik reverse proxy. No GitHub Actions — all CI/CD is local via SSH.
+NIS2CHECK deploys as a single Docker container on a Raspberry Pi 4B behind a Traefik reverse proxy. CI/CD is local via SSH.
 
 ## Prerequisites
 

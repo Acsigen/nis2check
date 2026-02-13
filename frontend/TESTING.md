@@ -28,7 +28,7 @@ This document summarizes the frontend testing implementation for the NIS2CHECK a
 - Browsers configured: Chromium (desktop & mobile), Firefox, WebKit
 - Viewports: 1280x720 (desktop), 360x640 (mobile)
 - Auto-starts dev server if not running
-- Configured for CI/CD with retries and trace collection
+- Configured for automated test runs with retries and trace collection
 
 ## 3. Created E2E Tests ✅
 
@@ -191,7 +191,7 @@ Created comprehensive documentation:
   - Test coverage breakdown
   - Configuration details
   - Writing tests guide
-  - CI/CD integration notes
+  - Test automation integration notes
   - Troubleshooting guide
 
 ## Files Created/Modified

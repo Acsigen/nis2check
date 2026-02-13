@@ -69,7 +69,6 @@ Open http://localhost:5173 (Vite proxies `/api` to the Go backend on :8080).
 ## Security Tooling
 
 - Pre-commit secret scan config is provided in `.pre-commit-config.yaml` (gitleaks hook).
-- CI secret scan workflow is provided in `.github/workflows/secret-scan.yml`.
 
 ## API Endpoints
 

@@ -2108,47 +2108,17 @@ refactor: extract task card component
 
 ---
 
-### 13.2 CI/CD Pipeline
+### 13.2 Local CI/CD Pipeline
 
-**GitHub Actions Workflow (.github/workflows/ci.yml):**
-```yaml
-name: CI
+Run checks locally before deployment:
 
-on: [push, pull_request]
-
-jobs:
-  frontend-test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
-        with:
-          node-version: '20'
-      - run: cd frontend && npm ci
-      - run: cd frontend && npm run lint
-      - run: cd frontend && npm run test
-      - run: cd frontend && npm run build
-
-  backend-test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-go@v4
-        with:
-          go-version: '1.26'
-      - run: cd backend && go test ./...
-      - run: cd backend && go build ./cmd/server
-
-  e2e-test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
-      - run: cd frontend && npm ci
-      - run: cd frontend && npx playwright install --with-deps
-      - run: docker-compose up -d
-      - run: cd frontend && npm run test:e2e
+```bash
+cd frontend && npm ci && npm run lint && npm run test && npm run build
+cd backend && go test ./... && go build ./cmd/server
+cd frontend && npm run test:e2e
 ```
+
+Deploy to the target node via SSH using local scripts or automation tooling (for example Ansible).
 
 ---
 
