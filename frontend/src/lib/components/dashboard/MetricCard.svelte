@@ -13,26 +13,46 @@
 <style>
   .metric-card {
     background: var(--color-white);
-    border: 1px solid var(--color-gray-100);
+    border: 1px solid var(--color-gray-200);
     border-radius: var(--radius-md);
     padding: var(--space-lg);
     display: flex;
     flex-direction: column;
-    gap: var(--space-xs);
-    box-shadow: var(--shadow-sm);
-    transition: box-shadow var(--transition-fast);
+    gap: var(--space-sm);
+    box-shadow: var(--elevation-2);
+    transition: var(--transition-shadow), var(--transition-transform);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--color-black);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms cubic-bezier(0.4, 0.0, 0.2, 1);
   }
 
   .metric-card:hover {
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--elevation-3);
+    transform: translateY(-2px);
+  }
+
+  .metric-card:hover::before {
+    transform: scaleX(1);
   }
 
   .metric-label {
     font-size: var(--font-size-sm);
-    color: var(--color-gray-300);
-    font-weight: 500;
+    color: var(--color-gray-700);
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
   }
 
   .metric-value {

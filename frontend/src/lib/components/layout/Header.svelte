@@ -115,13 +115,20 @@
     flex-direction: column;
     gap: 4px;
     background: none;
-    border: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
     cursor: pointer;
     padding: var(--space-xs);
     min-width: 44px;
     min-height: 44px;
     align-items: center;
     justify-content: center;
+    transition: var(--transition-color);
+  }
+
+  .hamburger:hover {
+    background: var(--color-gray-100);
+    border-color: var(--color-gray-200);
   }
 
   .hamburger span {
@@ -137,49 +144,72 @@
   }
 
   .settings-btn {
-    background: none;
-    border: 1px solid var(--color-gray-100);
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-200);
     border-radius: var(--radius-sm);
-    padding: var(--space-xs) var(--space-sm);
+    padding: var(--space-xs) var(--space-md);
     font-family: var(--font-family);
     font-size: var(--font-size-sm);
+    font-weight: 500;
     cursor: pointer;
-    color: var(--color-black);
+    color: var(--color-gray-800);
     min-height: 36px;
+    box-shadow: var(--elevation-1);
+    transition: var(--transition-shadow), var(--transition-color);
+    letter-spacing: 0.25px;
   }
 
   .settings-btn:hover {
+    background: var(--color-gray-50);
+    border-color: var(--color-gray-300);
+    box-shadow: var(--elevation-2);
+    color: var(--color-black);
+  }
+
+  .settings-btn:active {
     background: var(--color-gray-100);
+    box-shadow: var(--elevation-0);
+  }
+
+  .settings-btn[aria-expanded="true"] {
+    background: var(--color-gray-100);
+    border-color: var(--color-black);
+    box-shadow: var(--elevation-0);
   }
 
   .settings-dropdown {
     position: absolute;
     top: 100%;
     right: 0;
-    margin-top: var(--space-xs);
+    margin-top: 4px;
     background: var(--color-white);
-    border: 1px solid var(--color-gray-100);
+    border: 1px solid var(--color-gray-200);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--elevation-4);
     min-width: 200px;
     z-index: 200;
+    animation: dropdown-appear 150ms cubic-bezier(0.4, 0.0, 0.2, 1);
   }
 
   .dropdown-item {
     display: block;
     width: 100%;
     text-align: left;
-    padding: var(--space-sm) var(--space-md);
+    padding: 10px var(--space-md);
     background: none;
     border: none;
     font-family: var(--font-family);
     font-size: var(--font-size-sm);
     cursor: pointer;
-    color: var(--color-black);
+    color: var(--color-gray-800);
+    transition: var(--transition-color);
+    border-radius: var(--radius-sm);
+    margin: 4px;
   }
 
   .dropdown-item:hover {
     background: var(--color-gray-100);
+    color: var(--color-black);
   }
 
   .dropdown-item--danger {

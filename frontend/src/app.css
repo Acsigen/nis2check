@@ -30,10 +30,16 @@
   /* Colors - Monochrome Palette */
   --color-white: #F2F2F2;
   --color-black: #222222;
+  --color-gray-50: #FAFAFA;
   --color-gray-100: #E0E0E0;
+  --color-gray-150: #EEEEEE;
   --color-gray-200: #BDBDBD;
+  --color-gray-250: #C0C0C0;
   --color-gray-300: #9E9E9E;
+  --color-gray-400: #757575;
+  --color-gray-700: #616161;
   --color-gray-800: #424242;
+  --color-gray-900: #303030;
 
   /* Chart Colors (exception to monochrome) */
   --color-status-todo: #90A4AE;
@@ -65,14 +71,48 @@
   --radius-md: 8px;
   --radius-lg: 12px;
 
-  /* Shadows */
+  /* Shadows (legacy - kept for compatibility) */
   --shadow-sm: 0 1px 3px rgba(34, 34, 34, 0.12);
   --shadow-md: 0 4px 6px rgba(34, 34, 34, 0.16);
   --shadow-lg: 0 10px 20px rgba(34, 34, 34, 0.2);
 
-  /* Transitions */
-  --transition-fast: 150ms ease;
-  --transition-normal: 250ms ease;
+  /* Material Design 3 Elevation System */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px 0 rgba(34, 34, 34, 0.08);
+  --elevation-2: 0 1px 3px 1px rgba(34, 34, 34, 0.08),
+                 0 1px 2px 0 rgba(34, 34, 34, 0.10);
+  --elevation-3: 0 1px 3px 0 rgba(34, 34, 34, 0.10),
+                 0 4px 8px 3px rgba(34, 34, 34, 0.08);
+  --elevation-4: 0 2px 3px 0 rgba(34, 34, 34, 0.10),
+                 0 6px 10px 4px rgba(34, 34, 34, 0.08);
+  --elevation-5: 0 4px 4px 0 rgba(34, 34, 34, 0.10),
+                 0 8px 12px 6px rgba(34, 34, 34, 0.08);
+
+  /* Transitions - Material Design 3 Easing */
+  --transition-fast: 150ms cubic-bezier(0.4, 0.0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0.0, 0.2, 1);
+  --transition-emphasized: 300ms cubic-bezier(0.2, 0.0, 0, 1);
+  --transition-shadow: box-shadow 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+  --transition-transform: transform 150ms cubic-bezier(0.4, 0.0, 0.2, 1);
+  --transition-color: color 150ms cubic-bezier(0.4, 0.0, 0.2, 1),
+                      background-color 150ms cubic-bezier(0.4, 0.0, 0.2, 1);
+
+  /* Button-Specific Tokens */
+  --btn-elevation-rest: var(--elevation-1);
+  --btn-elevation-hover: var(--elevation-3);
+  --btn-elevation-pressed: var(--elevation-0);
+  --btn-padding-inline-sm: 16px;
+  --btn-padding-inline-md: 24px;
+  --btn-padding-inline-lg: 32px;
+  --btn-height-sm: 36px;
+  --btn-height-md: 40px;
+  --btn-height-lg: 48px;
+  --btn-font-weight: 500;
+  --btn-letter-spacing: 0.25px;
+
+  /* Focus Ring */
+  --focus-ring: 0 0 0 3px rgba(34, 34, 34, 0.12);
+  --focus-ring-offset: 2px;
 }
 
 /* Reset & Base Styles */
@@ -87,6 +127,7 @@
 html {
   font-size: var(--font-size-base);
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -100,10 +141,33 @@ body {
 }
 
 /* Typography */
-h1 { font-size: var(--font-size-h1); font-weight: 700; }
-h2 { font-size: var(--font-size-h2); font-weight: 500; }
-h3 { font-size: var(--font-size-h3); font-weight: 500; }
-h4 { font-size: var(--font-size-h4); font-weight: 500; }
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.25px;
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+h4 {
+  font-size: var(--font-size-h4);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
 
 /* Links */
 a {
@@ -118,7 +182,14 @@ a:hover {
 /* Focus Styles (Accessibility) */
 :focus-visible {
   outline: 2px solid var(--color-black);
-  outline-offset: 2px;
+  outline-offset: var(--focus-ring-offset);
+  border-radius: inherit;
+}
+
+/* Selection Styling */
+::selection {
+  background: var(--color-gray-800);
+  color: var(--color-white);
 }
 
 /* Scrollbar (Webkit) */
@@ -138,6 +209,18 @@ a:hover {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-gray-300);
+}
+
+/* Animations */
+@keyframes dropdown-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Utility Classes */

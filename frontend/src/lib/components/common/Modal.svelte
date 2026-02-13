@@ -47,12 +47,12 @@
   .modal {
     background: var(--color-white);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--elevation-5);
     max-width: 600px;
     width: 100%;
     max-height: 90vh;
     overflow-y: auto;
-    animation: scale-in 200ms ease;
+    animation: scale-in 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
   }
 
   .modal-header {

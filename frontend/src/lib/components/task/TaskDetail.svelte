@@ -163,10 +163,10 @@
     min-width: 360px;
     height: 100%;
     overflow-y: auto;
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--elevation-5);
     display: flex;
     flex-direction: column;
-    animation: slide-in-right 200ms ease;
+    animation: slide-in-right 200ms cubic-bezier(0.4, 0.0, 0.2, 1);
   }
 
   .detail-header {
@@ -238,34 +238,50 @@
   .field-select {
     height: 40px;
     padding: var(--space-xs) var(--space-sm);
-    border: 1px solid var(--color-gray-100);
+    border: 1px solid var(--color-gray-200);
     border-radius: var(--radius-sm);
     font-family: var(--font-family);
     font-size: var(--font-size-sm);
     background: var(--color-white);
     width: fit-content;
     min-width: 200px;
+    box-shadow: var(--elevation-1);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .field-select:hover {
+    border-color: var(--color-gray-300);
+    box-shadow: var(--elevation-2);
   }
 
   .field-select:focus {
     outline: none;
     border-color: var(--color-black);
+    box-shadow: var(--elevation-2), var(--focus-ring);
   }
 
   .field-textarea {
     padding: var(--space-sm);
-    border: 1px solid var(--color-gray-100);
+    border: 1px solid var(--color-gray-200);
     border-radius: var(--radius-sm);
     font-family: var(--font-family);
     font-size: var(--font-size-sm);
     resize: vertical;
     min-height: 100px;
     line-height: 1.5;
+    box-shadow: var(--elevation-1);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .field-textarea:hover {
+    border-color: var(--color-gray-300);
+    box-shadow: var(--elevation-2);
   }
 
   .field-textarea:focus {
     outline: none;
     border-color: var(--color-black);
+    box-shadow: var(--elevation-2), var(--focus-ring);
   }
 
   .char-count {

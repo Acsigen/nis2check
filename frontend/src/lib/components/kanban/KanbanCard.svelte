@@ -59,23 +59,27 @@
 <style>
   .kanban-card {
     background: var(--color-white);
-    border: 1px solid var(--color-gray-100);
+    border: 1px solid var(--color-gray-200);
     border-radius: var(--radius-md);
-    padding: var(--space-sm);
+    padding: var(--space-md);
     cursor: grab;
-    box-shadow: var(--shadow-sm);
-    transition: box-shadow var(--transition-fast);
+    box-shadow: var(--elevation-2);
+    transition: var(--transition-shadow), var(--transition-transform);
     display: flex;
     flex-direction: column;
-    gap: var(--space-xs);
+    gap: var(--space-sm);
   }
 
   .kanban-card:hover {
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--elevation-3);
+    transform: translateY(-2px);
+    border-color: var(--color-gray-300);
   }
 
   .kanban-card:active {
     cursor: grabbing;
+    box-shadow: var(--elevation-5);
+    transform: rotate(1deg);
   }
 
   .card-title {
